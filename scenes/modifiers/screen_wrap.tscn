@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://by8uxgbtbh48u"]
+
+[ext_resource type="Script" uid="uid://cvd0h75d2c5op" path="res://scripts/modifiers/screen_wrap.gd" id="1_inbj6"]
+
+[node name="ScreenWrap" type="Node" unique_id=1192419562]
+script = ExtResource("1_inbj6")

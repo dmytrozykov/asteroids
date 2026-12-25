@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://b38i65301hx8f"]
 
 [ext_resource type="Script" uid="uid://c48ghby11b76l" path="res://scripts/entities/ship.gd" id="1_jjvwm"]
+[ext_resource type="PackedScene" uid="uid://by8uxgbtbh48u" path="res://scenes/modifiers/screen_wrap.tscn" id="2_bfe7u"]
 
 [node name="Ship" type="Area2D" unique_id=1844867176]
 rotation = 4.712389
 script = ExtResource("1_jjvwm")
+
+[node name="ScreenWrap" parent="." unique_id=1192419562 node_paths=PackedStringArray("target") instance=ExtResource("2_bfe7u")]
+target = NodePath("..")
