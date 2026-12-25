@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://vq5qlf4fwb2t"]
 
+[ext_resource type="PackedScene" uid="uid://b38i65301hx8f" path="res://scenes/entities/ship.tscn" id="1_o5qli"]
+
 [node name="Main" type="Node2D" unique_id=1885300727]
+
+[node name="Ship" parent="." unique_id=1844867176 instance=ExtResource("1_o5qli")]
+position = Vector2(480, 360)
