@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://6at4epbyydq7"]
+
+[ext_resource type="Script" uid="uid://c0vwvmduu0th7" path="res://scripts/entities/asteroid.gd" id="1_xwv53"]
+[ext_resource type="PackedScene" uid="uid://by8uxgbtbh48u" path="res://scenes/modifiers/screen_wrap.tscn" id="2_s0ge7"]
+
+[node name="Asteroid" type="Area2D" unique_id=21309182]
+script = ExtResource("1_xwv53")
+
+[node name="ScreenWrap" parent="." unique_id=1192419562 node_paths=PackedStringArray("target") instance=ExtResource("2_s0ge7")]
+unique_name_in_owner = true
+target = NodePath("..")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1754958457]
+unique_name_in_owner = true
