@@ -1,6 +1,8 @@
 class_name Ship
 extends Area2D
 
+signal bullet_fired(from: Transform2D)
+
 @export_group("Render")
 @export_range(1.0, 5.0, 0.5) var line_width := 2.0
 @export_range(10.0, 30.0, 1.0) var ship_length := 30.0
@@ -13,6 +15,9 @@ extends Area2D
 @export_range(100.0, 1000.0, 10.0) var max_speed := 450.0
 @export_range(80, 900, 10.0) var acceleration := 420.0
 @export_range(0.0, 4.0, 0.05) var drag := 0.5
+
+@onready var _muzzle: Marker2D = %Muzzle
+@onready var _shoot_cooldown: Timer = %ShootCooldown
 
 var velocity := Vector2.ZERO
 
@@ -51,6 +56,7 @@ func _draw_flame() -> void:
 func _physics_process(delta: float) -> void:
 	_process_rotation(delta)
 	_process_movement(delta)
+	_process_shooting()
 
 func _process_rotation(delta: float) -> void:
 	var input := Input.get_axis("left", "right")
@@ -67,3 +73,8 @@ func _process_movement(delta: float) -> void:
 	velocity = velocity.limit_length(max_speed)
 	
 	position += velocity * delta
+
+func _process_shooting() -> void:
+	if Input.is_action_pressed("shoot") and _shoot_cooldown.is_stopped():
+		_shoot_cooldown.start()
+		bullet_fired.emit(_muzzle.global_transform)

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b4l2o8afwvc3r"]
+
+[ext_resource type="Script" uid="uid://ba1dsnxwj51d7" path="res://scripts/entities/bullet.gd" id="1_ma0cl"]
+[ext_resource type="PackedScene" uid="uid://by8uxgbtbh48u" path="res://scenes/modifiers/screen_wrap.tscn" id="2_byxw7"]
+
+[node name="Bullet" type="Area2D" unique_id=1584159447]
+script = ExtResource("1_ma0cl")
+
+[node name="ScreenWrap" parent="." unique_id=1192419562 node_paths=PackedStringArray("target") instance=ExtResource("2_byxw7")]
+target = NodePath("..")
+margin = 2.0

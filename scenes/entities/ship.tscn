@@ -9,3 +9,12 @@ script = ExtResource("1_jjvwm")
 
 [node name="ScreenWrap" parent="." unique_id=1192419562 node_paths=PackedStringArray("target") instance=ExtResource("2_bfe7u")]
 target = NodePath("..")
+
+[node name="ShootCooldown" type="Timer" parent="." unique_id=1173060461]
+unique_name_in_owner = true
+wait_time = 0.1
+one_shot = true
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=2097249635]
+unique_name_in_owner = true
+position = Vector2(15, 0)
