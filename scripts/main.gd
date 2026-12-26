@@ -2,6 +2,8 @@ extends Node2D
 
 enum GameState { READY, PLAYING, GAME_OVER }
 
+const START_LIVES := 3
+
 @export_group("Bullets")
 @export var bullet_scene: PackedScene
 @export var max_bullets := 5
@@ -24,6 +26,7 @@ var _score := 0
 var _state := GameState.READY
 var _wave := 0
 var _asteroid_count := 0
+var _lives := START_LIVES
 
 # --- Lifecycle ---
 
@@ -46,7 +49,8 @@ func _reset() -> void:
 	_score = 0
 	_wave = 0
 	_asteroid_count = 0
-	_ship.spawn(get_viewport_rect().size / 2.0)
+	_lives = START_LIVES
+	_spawn_ship()
 
 func _spawn_asteroids(count: int) -> void:
 	_asteroid_count += count
@@ -70,6 +74,9 @@ func _next_wave() -> void:
 	_wave += 1
 	_spawn_asteroids(mini(first_wave_asteroids + _wave - 1, max_asteroid_count))
 	print("Wave: ", _wave)
+
+func _spawn_ship() -> void:
+	_ship.spawn(get_viewport_rect().size / 2.0)
 
 #  -- State management ---
 
@@ -121,4 +128,8 @@ func _on_asteroid_destroyed(asteroid: Asteroid) -> void:
 		_wave_timer.start()
 
 func _on_ship_crashed() -> void:
-	_change_state.call_deferred(GameState.GAME_OVER)
+	_lives -= 1
+	if _lives <= 0:
+		_change_state.call_deferred(GameState.GAME_OVER)
+		return
+	_spawn_ship()

@@ -10,6 +10,7 @@ signal crashed
 @export_color_no_alpha var ship_color := Color.WHITE
 @export_range(5.0, 20.0, 1.0) var flame_length := 15.0
 @export_color_no_alpha var flame_color := Color.RED
+@export_range(0.1, 1.0, 0.1) var blink_duration := 0.4
 
 @export_group("Movement")
 @export_range(0.5, 3.0, 0.1) var seconds_per_turn := 1.5
@@ -17,9 +18,14 @@ signal crashed
 @export_range(80, 900, 10.0) var acceleration := 420.0
 @export_range(0.0, 4.0, 0.05) var drag := 0.5
 
+@export_group("Spawn")
+@export_range(0.1, 2.0, 0.1) var spawn_retry_time := 0.5
+
 @onready var _muzzle: Marker2D = %Muzzle
 @onready var _shoot_cooldown: Timer = %ShootCooldown
 @onready var _collision_shape: CollisionPolygon2D = %CollisionPolygon2D
+@onready var _respawn_area: Area2D = %RespawnArea
+@onready var _shield_timer: Timer = %ShieldTimer
 
 var velocity := Vector2.ZERO
 
@@ -32,6 +38,7 @@ var _is_thrusting := false:
 		_is_thrusting = value
 		queue_redraw()
 var _start_rotation := 0.0
+var _blink: Tween
 
 # --- Public methods ---
 
@@ -39,7 +46,7 @@ func spawn(at: Vector2) -> void:
 	position = at
 	rotation = _start_rotation
 	velocity = Vector2.ZERO
-	_set_is_alive(true)
+	_try_set_alive.call_deferred()
 
 func remove() -> void:
 	_set_is_alive(false)
@@ -51,6 +58,7 @@ func _ready() -> void:
 	_generate_points()
 	_setup_collision_shape()
 	area_entered.connect(_on_area_entered)
+	_shield_timer.timeout.connect(_on_shield_timer_timeout)
 
 func _draw() -> void:
 	if _is_thrusting:
@@ -115,7 +123,30 @@ func _set_is_alive(value: bool) -> void:
 	_is_thrusting = false
 	visible = value
 	set_physics_process(value)
-	set_deferred("monitoring", value)
+	if value:
+		_start_blinking()
+		_shield_timer.start()
+	else:
+		_stop_blinking()
+		_shield_timer.stop()
+		set_deferred("monitoring", false)
+
+func _try_set_alive() -> void:
+	if _respawn_area.has_overlapping_areas():
+		get_tree().create_timer(spawn_retry_time, false).timeout.connect(_on_respawn_timer_timeout)
+		return
+	_set_is_alive(true)
+
+func _stop_blinking() -> void:
+	if _blink:
+		_blink.kill()
+	modulate.a = 1.0
+
+func _start_blinking() -> void:
+	_stop_blinking()
+	_blink = create_tween().set_loops()
+	_blink.tween_property(self, "modulate:a", 0.0, blink_duration)
+	_blink.tween_property(self, "modulate:a", 1.0, blink_duration)
 
 # --- Connections ---
 
@@ -124,3 +155,10 @@ func _on_area_entered(_area: Area2D) -> void:
 		return
 	_set_is_alive(false)
 	crashed.emit()
+
+func _on_respawn_timer_timeout() -> void:
+	_try_set_alive()
+
+func _on_shield_timer_timeout() -> void:
+	_stop_blinking()
+	set_deferred("monitoring", true)
