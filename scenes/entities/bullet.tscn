@@ -12,8 +12,10 @@ collision_mask = 2
 script = ExtResource("1_ma0cl")
 
 [node name="ScreenWrap" parent="." unique_id=1192419562 node_paths=PackedStringArray("target") instance=ExtResource("2_byxw7")]
+unique_name_in_owner = true
 target = NodePath("..")
 margin = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=582815843]
+unique_name_in_owner = true
 shape = SubResource("CircleShape2D_byxw7")

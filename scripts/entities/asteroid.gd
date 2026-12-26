@@ -3,12 +3,10 @@ extends Area2D
 
 signal destroyed(asteroid: Asteroid)
 
-const MIN_SIZE := 16
-const MAX_SIZE := 96
-
 @export_group("Render")
 @export_color_no_alpha var color := Color.WHITE
 @export var line_width := 2.0
+
 @export_group("Shape")
 @export_range(3, 24) var corners := 12
 @export_range(0.1, 0.95, 0.05) var max_dent := 0.4
@@ -18,14 +16,15 @@ const MAX_SIZE := 96
 @onready var _screen_wrap: ScreenWrap = %ScreenWrap
 
 var velocity := Vector2.ZERO
+var size: AsteroidSize
 
-var _size := MIN_SIZE
 var _points: PackedVector2Array
 var _spin: float
 
-func launch(from: Vector2, new_velocity: Vector2):
-	position = from
-	velocity = new_velocity
+func setup(new_size: AsteroidSize, at: Vector2) -> void:
+	size = new_size
+	position = at
+	velocity = size.random_velocity()
 
 func hit() -> void:
 	if is_queued_for_deletion():
@@ -34,17 +33,16 @@ func hit() -> void:
 	destroyed.emit(self)
 
 func _ready() -> void:
-	_size = randi_range(MIN_SIZE, MAX_SIZE)
 	_points = _make_points()
 	_spin = randf_range(-max_spin, max_spin)
 	_collision_shape.polygon = _points
-	_screen_wrap.margin = float(_size)
+	_screen_wrap.margin = size.radius
 
 func _make_points() -> PackedVector2Array:
 	var points: PackedVector2Array = []
 	for i in corners:
 		var angle := TAU * i / float(corners)
-		var point := Vector2.from_angle(angle) * float(_size) * randf_range(1.0 - max_dent, 1.0)
+		var point := Vector2.from_angle(angle) * size.radius * randf_range(1.0 - max_dent, 1.0)
 		points.push_back(point)
 	return points
 

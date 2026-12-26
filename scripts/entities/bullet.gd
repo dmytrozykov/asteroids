@@ -9,6 +9,9 @@ extends Area2D
 @export_color_no_alpha var color := Color.WHITE
 @export var radius := 2.0
 
+@onready var _screen_wrap: ScreenWrap = %ScreenWrap
+@onready var _collision_shape: CollisionShape2D = %CollisionShape2D
+
 var velocity := Vector2.ZERO
 
 func launch(from: Transform2D) -> void:
@@ -16,6 +19,8 @@ func launch(from: Transform2D) -> void:
 	velocity = from.x * speed
 
 func _ready() -> void:
+	_screen_wrap.margin = radius
+	_setup_collision_shape()
 	area_entered.connect(_on_area_entered)
 	get_tree().create_timer(lifetime, false).timeout.connect(queue_free)
 
@@ -24,6 +29,11 @@ func _draw() -> void:
 
 func _physics_process(delta: float) -> void:
 	position += velocity * delta
+
+func _setup_collision_shape() -> void:
+	var shape = CircleShape2D.new()
+	shape.radius = radius
+	_collision_shape.shape = shape
 
 func _on_area_entered(area: Area2D) -> void:
 	if is_queued_for_deletion():

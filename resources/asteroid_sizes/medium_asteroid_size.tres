@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AsteroidSize" format=3 uid="uid://bvj4fiffaq3mv"]
+
+[ext_resource type="Script" uid="uid://df8i1l5h0s2a0" path="res://scripts/resources/asteroid_size.gd" id="1_0xuh8"]
+[ext_resource type="Resource" uid="uid://bby2vitcnkbnv" path="res://resources/asteroid_sizes/small_asteroid_size.tres" id="1_x1j6v"]
+
+[resource]
+script = ExtResource("1_0xuh8")
+radius = 24
+score = 50
+min_speed = 60
+max_speed = 100
+piece = ExtResource("1_x1j6v")
+metadata/_custom_type_script = "uid://df8i1l5h0s2a0"

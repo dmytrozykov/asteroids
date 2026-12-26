@@ -6,7 +6,7 @@ extends Node2D
 @export_group("Asteroids")
 @export var asteroid_scene: PackedScene
 @export var asteroid_count := 6
-@export var asteroid_speed := 70.0
+@export var asteroid_initial_size: AsteroidSize
 
 @onready var _ship: Ship = %Ship
 @onready var _bullets: Node2D = %Bullets
@@ -18,15 +18,15 @@ func _ready() -> void:
 	_ship.bullet_fired.connect(_on_ship_bullet_fired)
 	_ship.crashed.connect(_on_ship_crashed)
 	for i in asteroid_count:
-		_spawn_asteroid(_random_postion())
+		_spawn_asteroid(asteroid_initial_size, _random_position())
 
-func _spawn_asteroid(at: Vector2) -> void:
+func _spawn_asteroid(size: AsteroidSize, at: Vector2) -> void:
 	var asteroid := asteroid_scene.instantiate() as Asteroid
 	asteroid.destroyed.connect(_on_asteroid_destroyed)
-	asteroid.launch(at, Vector2.from_angle(TAU * randf()) * asteroid_speed)
+	asteroid.setup(size, at)
 	_asteroids.add_child(asteroid)
 
-func _random_postion() -> Vector2:
+func _random_position() -> Vector2:
 	var size := get_viewport_rect().size
 	return Vector2(randf() * size.x, randf() * size.y)
 
@@ -37,9 +37,13 @@ func _on_ship_bullet_fired(from: Transform2D) -> void:
 	bullet.launch(from)
 	_bullets.add_child(bullet)
 
-func _on_asteroid_destroyed(_asteroid: Asteroid) -> void:
-	_score += 1
+func _on_asteroid_destroyed(asteroid: Asteroid) -> void:
+	_score += asteroid.size.score
 	print("Score: ", _score)
+	if asteroid.size.piece == null:
+		return
+	for i in asteroid.size.piece_count:
+		_spawn_asteroid.call_deferred(asteroid.size.piece, asteroid.position)
 
 func _on_ship_crashed() -> void:
 	print("Ship crashed")

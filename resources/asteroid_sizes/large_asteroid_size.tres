@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AsteroidSize" format=3 uid="uid://ch75wsudfara3"]
+
+[ext_resource type="Script" uid="uid://df8i1l5h0s2a0" path="res://scripts/resources/asteroid_size.gd" id="1_mo3ge"]
+[ext_resource type="Resource" uid="uid://bvj4fiffaq3mv" path="res://resources/asteroid_sizes/medium_asteroid_size.tres" id="1_takpx"]
+
+[resource]
+script = ExtResource("1_mo3ge")
+piece = ExtResource("1_takpx")
+metadata/_custom_type_script = "uid://df8i1l5h0s2a0"
