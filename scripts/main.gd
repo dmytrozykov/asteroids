@@ -17,12 +17,18 @@ const START_LIVES := 3
 @export var first_wave_asteroids := 4
 @export var max_asteroid_count := 11
 
+@export_group("Ufo")
+@export var ufo_scene: PackedScene
+@export var min_spawn_time := 8.0
+@export var max_spawn_time := 16.0
+
 @onready var _ship: Ship = %Ship
 @onready var _bullets: Node2D = %Bullets
 @onready var _asteroids: Node2D = %Asteroids
 @onready var _wave_timer: Timer = %WaveTimer
 @onready var _hud: Hud = %HUD
 @onready var _pause_controller: PauseController = %PauseController
+@onready var _ufo_timer: Timer = %UfoTimer
 
 var _score := 0:
 	set(value):
@@ -55,6 +61,7 @@ func _ready() -> void:
 	_ship.crashed.connect(_on_ship_crashed)
 	_wave_timer.timeout.connect(_next_wave)
 	_pause_controller.pause_changed.connect(_on_pause_changed)
+	_ufo_timer.timeout.connect(_on_ufo_timer_timeout)
 	_reset()
 	_change_state(GameState.READY)
 
@@ -99,6 +106,21 @@ func _next_wave() -> void:
 func _spawn_ship() -> void:
 	_ship.spawn(get_viewport_rect().size / 2.0)
 
+func _spawn_ufo() -> void:
+	var size := get_viewport_rect().size
+	var ufo := ufo_scene.instantiate() as Ufo
+	var length := ufo.ufo_length
+	var wobble_height := ufo.wobble_height
+	var pos_x := [-length, size.x + length].pick_random() as float
+	var pos_y := randf() * (size.y - wobble_height) + wobble_height
+	var dir := 1.0 if pos_x < 0 else -1.0
+	ufo.spawn(Vector2(pos_x, pos_y), dir)
+	ufo.exited.connect(_on_ufo_exited)
+	add_child(ufo)
+
+func _start_ufo_timer() -> void:
+	_ufo_timer.start(randf_range(min_spawn_time, max_spawn_time))
+
 #  -- State management ---
 
 func _change_state(new_state: GameState) -> void:
@@ -121,6 +143,7 @@ func _on_playing() -> void:
 	_hud.clear_message()
 	_reset()
 	_next_wave()
+	_start_ufo_timer()
 
 func _on_game_over() -> void:
 	_wave_timer.stop()
@@ -165,3 +188,10 @@ func _on_pause_changed(paused: bool) -> void:
 		_hud.set_message("Paused")
 	else:
 		_hud.clear_message()
+
+func _on_ufo_exited(ufo: Ufo) -> void:
+	ufo.queue_free()
+	_start_ufo_timer()
+
+func _on_ufo_timer_timeout() -> void:
+	_spawn_ufo()

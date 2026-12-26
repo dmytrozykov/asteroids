@@ -7,12 +7,14 @@
 [ext_resource type="Resource" uid="uid://ch75wsudfara3" path="res://resources/asteroid_sizes/large_asteroid_size.tres" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://crc3nyk76b37f" path="res://scenes/ui/hud.tscn" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://cdtd1ncsptmwa" path="res://scripts/controllers/pause_controller.gd" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://bv5x1bh2cth4x" path="res://scenes/entities/ufo.tscn" id="8_tipki"]
 
 [node name="Main" type="Node2D" unique_id=1885300727]
 script = ExtResource("1_0wfyh")
 bullet_scene = ExtResource("2_sugp2")
 asteroid_scene = ExtResource("4_jyhfs")
 asteroid_initial_size = ExtResource("4_tbgi4")
+ufo_scene = ExtResource("8_tipki")
 
 [node name="Bullets" type="Node2D" parent="." unique_id=760910698]
 unique_name_in_owner = true
@@ -38,3 +40,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 script = ExtResource("7_o6xl0")
 metadata/_custom_type_script = "uid://cdtd1ncsptmwa"
+
+[node name="UfoTimer" type="Timer" parent="." unique_id=1120067060]
+unique_name_in_owner = true
+one_shot = true

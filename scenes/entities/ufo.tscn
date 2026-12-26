@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bv5x1bh2cth4x"]
+
+[ext_resource type="Script" uid="uid://bwtk6u51qcsh" path="res://scripts/entities/ufo.gd" id="1_m8c5f"]
+
+[node name="Ufo" type="Area2D" unique_id=162749811]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_m8c5f")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1684444822]
+unique_name_in_owner = true
+polygon = PackedVector2Array(-20, 5, -10, -6, -8, -12, 8, -12, 10, -6, 20, 5, 10, 20, -10, 20)

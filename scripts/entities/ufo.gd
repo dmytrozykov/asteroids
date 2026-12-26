@@ -1,0 +1,69 @@
+@tool
+class_name Ufo
+extends Area2D
+
+signal exited(ufo: Ufo)
+
+@export_group("Render")
+@export_range(20.0, 50.0, 1.0) var ufo_length := 40.0
+@export_range(1.0, 5.0, 0.5) var line_width := 2.0
+@export_color_no_alpha var color := Color.WHITE
+
+@export_group("Movement")
+@export_range(50, 300, 10.0) var acceleration := 150.0
+@export var wobble_height := 70.0
+@export var wobble_factor := 0.01
+
+@onready var _collision_polygon: CollisionPolygon2D = %CollisionPolygon2D
+
+var h_velocity := 0.0
+
+var _points: PackedVector2Array = []
+var _start_pos_y := 0.0
+
+# --- Static methods ---
+
+static func generate_points(length: float) -> PackedVector2Array:
+	var center := Vector2(length * 0.5, length * 0.125)
+	var bottom := Vector2(length * 0.25, length * 0.5)
+	var upper := Vector2(length * 0.25, -length * 0.15)
+	var top := Vector2(length * 0.2, -length * 0.3)
+	
+	return [
+		Vector2(-center.x, center.y), Vector2(-upper.x, upper.y),
+		Vector2(-top.x, top.y), Vector2(top.x, top.y),
+		Vector2(upper.x, upper.y), Vector2(center.x, center.y),
+		Vector2(bottom.x, bottom.y), Vector2(-bottom.x, bottom.y),
+		Vector2(-center.x, center.y), Vector2(center.x, center.y), 
+	]
+
+# --- Public methods ---
+
+func spawn(at: Vector2, h_direction: float) -> void:
+	position = at
+	_start_pos_y = at.y
+	h_velocity = h_direction * acceleration
+
+# --- Lifecycle ---
+
+func _ready() -> void:
+	_points = generate_points(ufo_length)
+	_setup_collision_polygon()
+
+func _draw() -> void:
+	draw_polyline(_points, color, line_width)
+
+func _physics_process(delta: float) -> void:
+	position.x += h_velocity * delta
+	position.y = _start_pos_y + sin(position.x * wobble_factor) * wobble_height
+	
+	var left_bound := -ufo_length
+	var right_bound := get_viewport_rect().size.x + ufo_length
+	if (position.x < left_bound and h_velocity < 0) or \
+		(position.x > right_bound and h_velocity > 0):
+		exited.emit(self)
+
+# --- Private methods ---
+
+func _setup_collision_polygon() -> void:
+	_collision_polygon.polygon = _points.slice(0, -2)
