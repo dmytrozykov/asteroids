@@ -49,6 +49,8 @@ var _lives := START_LIVES:
 # --- Lifecycle ---
 
 func _ready() -> void:
+	SaveManager.load_game()
+	_best_score = SaveManager.best_score
 	_ship.bullet_fired.connect(_on_ship_bullet_fired)
 	_ship.crashed.connect(_on_ship_crashed)
 	_wave_timer.timeout.connect(_next_wave)
@@ -122,6 +124,8 @@ func _on_playing() -> void:
 func _on_game_over() -> void:
 	_wave_timer.stop()
 	_best_score = maxi(_score, _best_score)
+	SaveManager.best_score = _best_score
+	SaveManager.save_game()
 	_hud.set_message("Game over\nPress Enter to restart")
 
 # --- Connections ---
