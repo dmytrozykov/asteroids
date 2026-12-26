@@ -12,13 +12,17 @@ extends Node2D
 @onready var _bullets: Node2D = %Bullets
 @onready var _asteroids: Node2D = %Asteroids
 
+var _score := 0
+
 func _ready() -> void:
 	_ship.bullet_fired.connect(_on_ship_bullet_fired)
+	_ship.crashed.connect(_on_ship_crashed)
 	for i in asteroid_count:
 		_spawn_asteroid(_random_postion())
 
 func _spawn_asteroid(at: Vector2) -> void:
 	var asteroid := asteroid_scene.instantiate() as Asteroid
+	asteroid.destroyed.connect(_on_asteroid_destroyed)
 	asteroid.launch(at, Vector2.from_angle(TAU * randf()) * asteroid_speed)
 	_asteroids.add_child(asteroid)
 
@@ -32,3 +36,10 @@ func _on_ship_bullet_fired(from: Transform2D) -> void:
 	var bullet := bullet_scene.instantiate() as Bullet
 	bullet.launch(from)
 	_bullets.add_child(bullet)
+
+func _on_asteroid_destroyed(_asteroid: Asteroid) -> void:
+	_score += 1
+	print("Score: ", _score)
+
+func _on_ship_crashed() -> void:
+	print("Ship crashed")

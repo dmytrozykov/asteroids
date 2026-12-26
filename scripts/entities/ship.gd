@@ -2,6 +2,7 @@ class_name Ship
 extends Area2D
 
 signal bullet_fired(from: Transform2D)
+signal crashed
 
 @export_group("Render")
 @export_range(1.0, 5.0, 0.5) var line_width := 2.0
@@ -18,8 +19,11 @@ signal bullet_fired(from: Transform2D)
 
 @onready var _muzzle: Marker2D = %Muzzle
 @onready var _shoot_cooldown: Timer = %ShootCooldown
+@onready var _collision_shape: CollisionPolygon2D = %CollisionPolygon2D
 
 var velocity := Vector2.ZERO
+
+var _points: PackedVector2Array
 
 var _is_thrusting := false:
 	set(value):
@@ -28,20 +32,18 @@ var _is_thrusting := false:
 		_is_thrusting = value
 		queue_redraw()
 
+func _ready() -> void:
+	_generate_points()
+	_setup_collision_shape()
+	area_entered.connect(_on_area_entered)
+
 func _draw() -> void:
 	if _is_thrusting:
 		_draw_flame()
 	_draw_ship()
 
 func _draw_ship() -> void:
-	var half_length := ship_length / 2.0
-	var quarter_length := ship_length / 4.0
-	var points := [
-		Vector2(-half_length, half_length), Vector2(half_length, 0),
-		Vector2(-half_length, -half_length), Vector2(-quarter_length, 0),
-		Vector2(-half_length, half_length)
-	]
-	draw_polyline(points, ship_color, line_width)
+	draw_polyline(_points, ship_color, line_width)
 
 func _draw_flame() -> void:
 	var base := -ship_length / 3
@@ -78,3 +80,18 @@ func _process_shooting() -> void:
 	if Input.is_action_pressed("shoot") and _shoot_cooldown.is_stopped():
 		_shoot_cooldown.start()
 		bullet_fired.emit(_muzzle.global_transform)
+
+func _generate_points() -> void:
+	var half_length := ship_length / 2.0
+	var quarter_length := ship_length / 4.0
+	_points = [
+		Vector2(-half_length, half_length), Vector2(half_length, 0),
+		Vector2(-half_length, -half_length), Vector2(-quarter_length, 0),
+		Vector2(-half_length, half_length)
+	]
+
+func _setup_collision_shape() -> void:
+	_collision_shape.polygon = _points.slice(0, -1)
+
+func _on_area_entered(_area: Area2D) -> void:
+	crashed.emit()

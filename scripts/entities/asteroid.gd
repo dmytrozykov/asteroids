@@ -1,6 +1,8 @@
 class_name Asteroid
 extends Area2D
 
+signal destroyed(asteroid: Asteroid)
+
 const MIN_SIZE := 16
 const MAX_SIZE := 96
 
@@ -24,6 +26,12 @@ var _spin: float
 func launch(from: Vector2, new_velocity: Vector2):
 	position = from
 	velocity = new_velocity
+
+func hit() -> void:
+	if is_queued_for_deletion():
+		return
+	queue_free()
+	destroyed.emit(self)
 
 func _ready() -> void:
 	_size = randi_range(MIN_SIZE, MAX_SIZE)

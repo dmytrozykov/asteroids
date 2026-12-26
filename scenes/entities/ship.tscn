@@ -5,6 +5,7 @@
 
 [node name="Ship" type="Area2D" unique_id=1844867176]
 rotation = 4.712389
+collision_mask = 2
 script = ExtResource("1_jjvwm")
 
 [node name="ScreenWrap" parent="." unique_id=1192419562 node_paths=PackedStringArray("target") instance=ExtResource("2_bfe7u")]
@@ -18,3 +19,6 @@ one_shot = true
 [node name="Muzzle" type="Marker2D" parent="." unique_id=2097249635]
 unique_name_in_owner = true
 position = Vector2(15, 0)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1489393901]
+unique_name_in_owner = true
