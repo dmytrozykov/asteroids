@@ -11,6 +11,8 @@ func save_game():
 	if save_file == null:
 		push_warning("SaveManager Error: failed to open save file - ", 
 			error_string(FileAccess.get_open_error()))
+		return
+
 	var data := _get_save_data()
 	var json_string := JSON.stringify(data)
 	save_file.store_line(json_string)

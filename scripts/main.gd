@@ -39,7 +39,7 @@ var _best_score := 0:
 var _state := GameState.READY
 var _wave := 0
 var _asteroid_count := 0
-var _lives := START_LIVES:
+var _lives := 0:
 	set(value):
 		if _lives == value:
 			return
@@ -55,6 +55,7 @@ func _ready() -> void:
 	_ship.crashed.connect(_on_ship_crashed)
 	_wave_timer.timeout.connect(_next_wave)
 	_pause_controller.pause_changed.connect(_on_pause_changed)
+	_reset()
 	_change_state(GameState.READY)
 
 func _unhandled_input(event: InputEvent) -> void:

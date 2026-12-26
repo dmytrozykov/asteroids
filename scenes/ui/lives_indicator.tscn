@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://jj3rete1qpt8"]
-
-[ext_resource type="Script" uid="uid://yfel6a1n1l1c" path="res://scripts/ui/lives_indicator.gd" id="1_nc04a"]
-
-[node name="LivesIndicator" type="HBoxContainer" unique_id=436561047]
-script = ExtResource("1_nc04a")
-line_width = 0.0
-length = 0.0
-color = Color(0, 0, 0, 1)
