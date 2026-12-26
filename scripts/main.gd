@@ -1,23 +1,56 @@
 extends Node2D
 
+enum GameState { READY, PLAYING, GAME_OVER }
+
 @export_group("Bullets")
 @export var bullet_scene: PackedScene
 @export var max_bullets := 5
+
 @export_group("Asteroids")
 @export var asteroid_scene: PackedScene
-@export var asteroid_count := 6
 @export var asteroid_initial_size: AsteroidSize
+@export var asteroid_safe_distance := 200.0
+
+@export_group("Waves")
+@export var first_wave_asteroids := 4
+@export var max_asteroid_count := 11
 
 @onready var _ship: Ship = %Ship
 @onready var _bullets: Node2D = %Bullets
 @onready var _asteroids: Node2D = %Asteroids
+@onready var _wave_timer: Timer = %WaveTimer
 
 var _score := 0
+var _state := GameState.READY
+var _wave := 0
+var _asteroid_count := 0
+
+# --- Lifecycle ---
 
 func _ready() -> void:
 	_ship.bullet_fired.connect(_on_ship_bullet_fired)
 	_ship.crashed.connect(_on_ship_crashed)
-	for i in asteroid_count:
+	_wave_timer.timeout.connect(_next_wave)
+	_change_state(GameState.READY)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("start") and _state != GameState.PLAYING:
+		_change_state(GameState.PLAYING)
+
+# --- Helpers ---
+
+func _reset() -> void:
+	for container: Node2D in [_bullets, _asteroids]:
+		for child in container.get_children():
+			child.queue_free()
+	_score = 0
+	_wave = 0
+	_asteroid_count = 0
+	_ship.spawn(get_viewport_rect().size / 2.0)
+
+func _spawn_asteroids(count: int) -> void:
+	_asteroid_count += count
+	for i in count:
 		_spawn_asteroid(asteroid_initial_size, _random_position())
 
 func _spawn_asteroid(size: AsteroidSize, at: Vector2) -> void:
@@ -28,7 +61,42 @@ func _spawn_asteroid(size: AsteroidSize, at: Vector2) -> void:
 
 func _random_position() -> Vector2:
 	var size := get_viewport_rect().size
-	return Vector2(randf() * size.x, randf() * size.y)
+	var spot := _ship.position
+	while (spot - _ship.position).length() < asteroid_safe_distance:
+		spot = Vector2(randf() * size.x, randf() * size.y)
+	return spot
+
+func _next_wave() -> void:
+	_wave += 1
+	_spawn_asteroids(mini(first_wave_asteroids + _wave - 1, max_asteroid_count))
+	print("Wave: ", _wave)
+
+#  -- State management ---
+
+func _change_state(new_state: GameState) -> void:
+	_state = new_state
+	match _state:
+		GameState.READY:
+			_on_ready()
+		GameState.PLAYING:
+			_on_playing()
+		GameState.GAME_OVER:
+			_on_game_over()
+
+func _on_ready() -> void:
+	_ship.remove()
+	_spawn_asteroids(first_wave_asteroids)
+	print("Press Enter to start")
+
+func _on_playing() -> void:
+	_reset()
+	_next_wave()
+
+func _on_game_over() -> void:
+	_wave_timer.stop()
+	print("Game over!\nWave: ", _wave, "\nScore: ", _score)
+
+# --- Connections ---
 
 func _on_ship_bullet_fired(from: Transform2D) -> void:
 	if _bullets.get_child_count() >= max_bullets:
@@ -38,12 +106,19 @@ func _on_ship_bullet_fired(from: Transform2D) -> void:
 	_bullets.add_child(bullet)
 
 func _on_asteroid_destroyed(asteroid: Asteroid) -> void:
-	_score += asteroid.size.score
-	print("Score: ", _score)
-	if asteroid.size.piece == null:
+	var size := asteroid.size
+	_asteroid_count -= 1
+	if size.piece != null:
+		_asteroid_count += asteroid.size.piece_count
+		for i in asteroid.size.piece_count:
+			_spawn_asteroid.call_deferred(asteroid.size.piece, asteroid.position)
+	
+	if _state != GameState.PLAYING:
 		return
-	for i in asteroid.size.piece_count:
-		_spawn_asteroid.call_deferred(asteroid.size.piece, asteroid.position)
+	
+	_score += size.score
+	if _asteroid_count == 0:
+		_wave_timer.start()
 
 func _on_ship_crashed() -> void:
-	print("Ship crashed")
+	_change_state.call_deferred(GameState.GAME_OVER)

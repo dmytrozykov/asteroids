@@ -21,3 +21,8 @@ unique_name_in_owner = true
 [node name="Ship" parent="." unique_id=1844867176 instance=ExtResource("1_o5qli")]
 unique_name_in_owner = true
 position = Vector2(480, 360)
+
+[node name="WaveTimer" type="Timer" parent="." unique_id=1128989025]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true

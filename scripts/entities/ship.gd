@@ -24,15 +24,30 @@ signal crashed
 var velocity := Vector2.ZERO
 
 var _points: PackedVector2Array
-
+var _is_alive := false
 var _is_thrusting := false:
 	set(value):
 		if value == _is_thrusting:
 			return
 		_is_thrusting = value
 		queue_redraw()
+var _start_rotation := 0.0
+
+# --- Public methods ---
+
+func spawn(at: Vector2) -> void:
+	position = at
+	rotation = _start_rotation
+	velocity = Vector2.ZERO
+	_set_is_alive(true)
+
+func remove() -> void:
+	_set_is_alive(false)
+
+# --- Lifecycle ---
 
 func _ready() -> void:
+	_start_rotation = rotation
 	_generate_points()
 	_setup_collision_shape()
 	area_entered.connect(_on_area_entered)
@@ -41,6 +56,13 @@ func _draw() -> void:
 	if _is_thrusting:
 		_draw_flame()
 	_draw_ship()
+
+func _physics_process(delta: float) -> void:
+	_process_rotation(delta)
+	_process_movement(delta)
+	_process_shooting()
+
+# --- Helpers ---
 
 func _draw_ship() -> void:
 	draw_polyline(_points, ship_color, line_width)
@@ -54,11 +76,6 @@ func _draw_flame() -> void:
 		Vector2(base, -offset_y),
 	]
 	draw_polyline(points, flame_color, line_width)
-
-func _physics_process(delta: float) -> void:
-	_process_rotation(delta)
-	_process_movement(delta)
-	_process_shooting()
 
 func _process_rotation(delta: float) -> void:
 	var input := Input.get_axis("left", "right")
@@ -93,5 +110,17 @@ func _generate_points() -> void:
 func _setup_collision_shape() -> void:
 	_collision_shape.polygon = _points.slice(0, -1)
 
+func _set_is_alive(value: bool) -> void:
+	_is_alive = value
+	_is_thrusting = false
+	visible = value
+	set_physics_process(value)
+	set_deferred("monitoring", value)
+
+# --- Connections ---
+
 func _on_area_entered(_area: Area2D) -> void:
+	if not _is_alive:
+		return
+	_set_is_alive(false)
 	crashed.emit()
