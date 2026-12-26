@@ -22,6 +22,7 @@ const START_LIVES := 3
 @onready var _asteroids: Node2D = %Asteroids
 @onready var _wave_timer: Timer = %WaveTimer
 @onready var _hud: Hud = %HUD
+@onready var _pause_controller: PauseController = %PauseController
 
 var _score := 0:
 	set(value):
@@ -51,6 +52,7 @@ func _ready() -> void:
 	_ship.bullet_fired.connect(_on_ship_bullet_fired)
 	_ship.crashed.connect(_on_ship_crashed)
 	_wave_timer.timeout.connect(_next_wave)
+	_pause_controller.pause_changed.connect(_on_pause_changed)
 	_change_state(GameState.READY)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -98,6 +100,7 @@ func _spawn_ship() -> void:
 
 func _change_state(new_state: GameState) -> void:
 	_state = new_state
+	_pause_controller.can_pause = _state == GameState.PLAYING
 	match _state:
 		GameState.READY:
 			_on_ready()
@@ -151,3 +154,9 @@ func _on_ship_crashed() -> void:
 		_change_state.call_deferred(GameState.GAME_OVER)
 		return
 	_spawn_ship()
+
+func _on_pause_changed(paused: bool) -> void:
+	if paused:
+		_hud.set_message("Paused")
+	else:
+		_hud.clear_message()

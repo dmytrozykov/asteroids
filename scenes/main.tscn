@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://6at4epbyydq7" path="res://scenes/entities/asteroid.tscn" id="4_jyhfs"]
 [ext_resource type="Resource" uid="uid://ch75wsudfara3" path="res://resources/asteroid_sizes/large_asteroid_size.tres" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://crc3nyk76b37f" path="res://scenes/ui/hud.tscn" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://cdtd1ncsptmwa" path="res://scripts/controllers/pause_controller.gd" id="7_o6xl0"]
 
 [node name="Main" type="Node2D" unique_id=1885300727]
 script = ExtResource("1_0wfyh")
@@ -32,3 +33,8 @@ one_shot = true
 
 [node name="HUD" parent="CanvasLayer" unique_id=2134924833 instance=ExtResource("6_tefeu")]
 unique_name_in_owner = true
+
+[node name="PauseController" type="Node" parent="." unique_id=1385185082]
+unique_name_in_owner = true
+script = ExtResource("7_o6xl0")
+metadata/_custom_type_script = "uid://cdtd1ncsptmwa"
