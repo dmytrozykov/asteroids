@@ -103,15 +103,16 @@ func _change_state(new_state: GameState) -> void:
 func _on_ready() -> void:
 	_ship.remove()
 	_spawn_asteroids(first_wave_asteroids)
-	print("Press Enter to start")
+	_hud.set_message("Press Enter to start")
 
 func _on_playing() -> void:
+	_hud.clear_message()
 	_reset()
 	_next_wave()
 
 func _on_game_over() -> void:
 	_wave_timer.stop()
-	print("Game over!\nWave: ", _wave, "\nScore: ", _score)
+	_hud.set_message("Game over\nPress Enter to restart")
 
 # --- Connections ---
 
