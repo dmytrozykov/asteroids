@@ -2,7 +2,8 @@
 class_name Ufo
 extends Area2D
 
-signal exited(ufo: Ufo)
+signal exited
+signal destroyed(ufo: Ufo)
 
 @export_group("Render")
 @export_range(20.0, 50.0, 1.0) var ufo_length := 40.0
@@ -13,6 +14,9 @@ signal exited(ufo: Ufo)
 @export_range(50, 300, 10.0) var acceleration := 150.0
 @export var wobble_height := 70.0
 @export var wobble_factor := 0.01
+
+@export_group("Gameplay")
+@export var score := 200
 
 @onready var _collision_polygon: CollisionPolygon2D = %CollisionPolygon2D
 
@@ -44,6 +48,12 @@ func spawn(at: Vector2, h_direction: float) -> void:
 	_start_pos_y = at.y
 	h_velocity = h_direction * acceleration
 
+func hit() -> void:
+	if is_queued_for_deletion():
+		return
+	queue_free()
+	destroyed.emit(self)
+
 # --- Lifecycle ---
 
 func _ready() -> void:
@@ -56,14 +66,16 @@ func _draw() -> void:
 func _physics_process(delta: float) -> void:
 	position.x += h_velocity * delta
 	position.y = _start_pos_y + sin(position.x * wobble_factor) * wobble_height
-	
-	var left_bound := -ufo_length
-	var right_bound := get_viewport_rect().size.x + ufo_length
-	if (position.x < left_bound and h_velocity < 0) or \
-		(position.x > right_bound and h_velocity > 0):
-		exited.emit(self)
 
 # --- Private methods ---
 
 func _setup_collision_polygon() -> void:
 	_collision_polygon.polygon = _points.slice(0, -2)
+
+func _handle_bounds() -> void:
+	var left_bound := -ufo_length
+	var right_bound := get_viewport_rect().size.x + ufo_length
+	if (position.x < left_bound and h_velocity < 0) or \
+		(position.x > right_bound and h_velocity > 0):
+		queue_free()
+		exited.emit()

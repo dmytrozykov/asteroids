@@ -4,7 +4,7 @@
 
 [node name="Ufo" type="Area2D" unique_id=162749811]
 collision_layer = 8
-collision_mask = 4
+collision_mask = 0
 script = ExtResource("1_m8c5f")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1684444822]

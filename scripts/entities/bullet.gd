@@ -38,6 +38,6 @@ func _setup_collision_shape() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if is_queued_for_deletion():
 		return
-	if area is Asteroid:
-		(area as Asteroid).hit()
+	if area.has_method("hit"):
+		area.call("hit")
 		queue_free()

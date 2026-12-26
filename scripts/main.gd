@@ -116,6 +116,7 @@ func _spawn_ufo() -> void:
 	var dir := 1.0 if pos_x < 0 else -1.0
 	ufo.spawn(Vector2(pos_x, pos_y), dir)
 	ufo.exited.connect(_on_ufo_exited)
+	ufo.destroyed.connect(_on_ufo_destoyed)
 	add_child(ufo)
 
 func _start_ufo_timer() -> void:
@@ -189,9 +190,12 @@ func _on_pause_changed(paused: bool) -> void:
 	else:
 		_hud.clear_message()
 
-func _on_ufo_exited(ufo: Ufo) -> void:
-	ufo.queue_free()
+func _on_ufo_exited() -> void:
 	_start_ufo_timer()
 
 func _on_ufo_timer_timeout() -> void:
 	_spawn_ufo()
+
+func _on_ufo_destoyed(ufo: Ufo) -> void:
+	_score += ufo.score
+	_start_ufo_timer()
