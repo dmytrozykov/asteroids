@@ -29,6 +29,12 @@ var _score := 0:
 			return
 		_score = value
 		_hud.set_score(_score)
+var _best_score := 0:
+	set(value):
+		if _best_score == value:
+			return
+		_best_score = value
+		_hud.set_best_score(_best_score)
 var _state := GameState.READY
 var _wave := 0
 var _asteroid_count := 0
@@ -112,6 +118,7 @@ func _on_playing() -> void:
 
 func _on_game_over() -> void:
 	_wave_timer.stop()
+	_best_score = maxi(_score, _best_score)
 	_hud.set_message("Game over\nPress Enter to restart")
 
 # --- Connections ---

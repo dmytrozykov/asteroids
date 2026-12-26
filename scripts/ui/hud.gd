@@ -2,6 +2,7 @@ class_name Hud
 extends Control
 
 @onready var _score_label: Label = %ScoreLabel
+@onready var _best_score_label: Label = %BestScoreLabel
 @onready var _lives_indicator: LivesIndicator = %LivesIndicator
 @onready var _message_label: Label = %MessageLabel
 
@@ -18,3 +19,6 @@ func set_message(text: String) -> void:
 
 func clear_message() -> void:
 	_message_label.text = ""
+
+func set_best_score(value: int) -> void:
+	_best_score_label.text = "Best %d" % value
