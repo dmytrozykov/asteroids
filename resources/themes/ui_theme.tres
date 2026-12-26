@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://lw2nns25rnjt"]
+
+[ext_resource type="FontFile" uid="uid://diedtwrw0icv7" path="res://assets/fonts/Michroma-Regular.ttf" id="1_uc1im"]
+
+[resource]
+default_font = ExtResource("1_uc1im")
+default_font_size = 16
+MarginContainer/constants/margin_bottom = 8
+MarginContainer/constants/margin_left = 8
+MarginContainer/constants/margin_right = 8
+MarginContainer/constants/margin_top = 8

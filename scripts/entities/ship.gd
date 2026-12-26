@@ -40,6 +40,17 @@ var _is_thrusting := false:
 var _start_rotation := 0.0
 var _blink: Tween
 
+# --- Static methods ---
+
+static func generate_points(length: float) -> PackedVector2Array:
+	var half_length := length / 2.0
+	var quarter_length := length / 4.0
+	return [
+		Vector2(-half_length, half_length), Vector2(half_length, 0),
+		Vector2(-half_length, -half_length), Vector2(-quarter_length, 0),
+		Vector2(-half_length, half_length)
+	]
+
 # --- Public methods ---
 
 func spawn(at: Vector2) -> void:
@@ -55,7 +66,7 @@ func remove() -> void:
 
 func _ready() -> void:
 	_start_rotation = rotation
-	_generate_points()
+	_points = generate_points(ship_length)
 	_setup_collision_shape()
 	area_entered.connect(_on_area_entered)
 	_shield_timer.timeout.connect(_on_shield_timer_timeout)
@@ -105,15 +116,6 @@ func _process_shooting() -> void:
 	if Input.is_action_pressed("shoot") and _shoot_cooldown.is_stopped():
 		_shoot_cooldown.start()
 		bullet_fired.emit(_muzzle.global_transform)
-
-func _generate_points() -> void:
-	var half_length := ship_length / 2.0
-	var quarter_length := ship_length / 4.0
-	_points = [
-		Vector2(-half_length, half_length), Vector2(half_length, 0),
-		Vector2(-half_length, -half_length), Vector2(-quarter_length, 0),
-		Vector2(-half_length, half_length)
-	]
 
 func _setup_collision_shape() -> void:
 	_collision_shape.polygon = _points.slice(0, -1)

@@ -21,12 +21,23 @@ const START_LIVES := 3
 @onready var _bullets: Node2D = %Bullets
 @onready var _asteroids: Node2D = %Asteroids
 @onready var _wave_timer: Timer = %WaveTimer
+@onready var _hud: Hud = %HUD
 
-var _score := 0
+var _score := 0:
+	set(value):
+		if _score == value:
+			return
+		_score = value
+		_hud.set_score(_score)
 var _state := GameState.READY
 var _wave := 0
 var _asteroid_count := 0
-var _lives := START_LIVES
+var _lives := START_LIVES:
+	set(value):
+		if _lives == value:
+			return
+		_lives = value
+		_hud.set_lives(_lives)
 
 # --- Lifecycle ---
 
@@ -73,7 +84,6 @@ func _random_position() -> Vector2:
 func _next_wave() -> void:
 	_wave += 1
 	_spawn_asteroids(mini(first_wave_asteroids + _wave - 1, max_asteroid_count))
-	print("Wave: ", _wave)
 
 func _spawn_ship() -> void:
 	_ship.spawn(get_viewport_rect().size / 2.0)
