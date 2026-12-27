@@ -6,41 +6,63 @@
 [ext_resource type="PackedScene" uid="uid://6at4epbyydq7" path="res://scenes/entities/asteroid.tscn" id="4_jyhfs"]
 [ext_resource type="Resource" uid="uid://ch75wsudfara3" path="res://resources/asteroid_sizes/large_asteroid_size.tres" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://crc3nyk76b37f" path="res://scenes/ui/hud.tscn" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://ysqe4qh0yvjr" path="res://scripts/controllers/bullets_controller.gd" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://trfh3mldetwa" path="res://scenes/controllers/ufo_spawn_controller.tscn" id="6_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://bqfafqybvyiuo" path="res://scenes/controllers/wave_controller.tscn" id="7_eb6dy"]
 [ext_resource type="Script" uid="uid://cdtd1ncsptmwa" path="res://scripts/controllers/pause_controller.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://chl4i4oigedkx" path="res://scripts/controllers/asteroid_spawn_controller.gd" id="8_choun"]
 [ext_resource type="PackedScene" uid="uid://bv5x1bh2cth4x" path="res://scenes/entities/ufo.tscn" id="8_tipki"]
 
 [node name="Main" type="Node2D" unique_id=1885300727]
 script = ExtResource("1_0wfyh")
-bullet_scene = ExtResource("2_sugp2")
-asteroid_scene = ExtResource("4_jyhfs")
-asteroid_initial_size = ExtResource("4_tbgi4")
-ufo_scene = ExtResource("8_tipki")
 
-[node name="Bullets" type="Node2D" parent="." unique_id=760910698]
-unique_name_in_owner = true
+[node name="Controllers" type="Node" parent="." unique_id=76544890]
 
-[node name="Asteroids" type="Node2D" parent="." unique_id=1039659960]
-unique_name_in_owner = true
-
-[node name="Ship" parent="." unique_id=1844867176 instance=ExtResource("1_o5qli")]
-unique_name_in_owner = true
-position = Vector2(480, 360)
-
-[node name="WaveTimer" type="Timer" parent="." unique_id=1128989025]
-unique_name_in_owner = true
-wait_time = 2.0
-one_shot = true
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=143987167]
-
-[node name="HUD" parent="CanvasLayer" unique_id=2134924833 instance=ExtResource("6_tefeu")]
-unique_name_in_owner = true
-
-[node name="PauseController" type="Node" parent="." unique_id=1385185082]
+[node name="PauseController" type="Node" parent="Controllers" unique_id=1385185082]
 unique_name_in_owner = true
 script = ExtResource("7_o6xl0")
 metadata/_custom_type_script = "uid://cdtd1ncsptmwa"
 
-[node name="UfoTimer" type="Timer" parent="." unique_id=1120067060]
+[node name="BulletsController" type="Node" parent="Controllers" unique_id=1438804831 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true
-one_shot = true
+script = ExtResource("6_tipki")
+target = NodePath("../../World/Bullets")
+bullet_scene = ExtResource("2_sugp2")
+metadata/_custom_type_script = "uid://ysqe4qh0yvjr"
+
+[node name="UfoSpawnController" parent="Controllers" unique_id=1535803993 node_paths=PackedStringArray("target") instance=ExtResource("6_ya4ey")]
+unique_name_in_owner = true
+target = NodePath("../../World/UfoRoot")
+ufo_scene = ExtResource("8_tipki")
+
+[node name="WaveController" parent="Controllers" unique_id=1236978465 node_paths=PackedStringArray("asteroid_controller") instance=ExtResource("7_eb6dy")]
+unique_name_in_owner = true
+asteroid_controller = NodePath("../AsteroidSpawnController")
+
+[node name="AsteroidSpawnController" type="Node" parent="Controllers" unique_id=406328281 node_paths=PackedStringArray("target", "ship")]
+unique_name_in_owner = true
+script = ExtResource("8_choun")
+target = NodePath("../../World/Asteroids")
+ship = NodePath("../../World/Ship")
+asteroid_scene = ExtResource("4_jyhfs")
+asteroid_initial_size = ExtResource("4_tbgi4")
+metadata/_custom_type_script = "uid://chl4i4oigedkx"
+
+[node name="World" type="Node2D" parent="." unique_id=615215651]
+
+[node name="Ship" parent="World" unique_id=1844867176 instance=ExtResource("1_o5qli")]
+unique_name_in_owner = true
+position = Vector2(480, 360)
+rotation = -1.5707964
+
+[node name="Bullets" type="Node2D" parent="World" unique_id=760910698]
+
+[node name="Asteroids" type="Node2D" parent="World" unique_id=1039659960]
+
+[node name="UfoRoot" type="Node2D" parent="World" unique_id=382756279]
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=143987167]
+
+[node name="HUD" parent="HudLayer" unique_id=2134924833 instance=ExtResource("6_tefeu")]
+unique_name_in_owner = true
+metadata/_edit_use_anchors_ = true

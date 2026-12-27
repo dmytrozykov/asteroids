@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bqfafqybvyiuo"]
+
+[ext_resource type="Script" uid="uid://cmfqdx0v2muo4" path="res://scripts/controllers/wave_controller.gd" id="1_2ok2c"]
+
+[node name="WaveController" type="Node" unique_id=1236978465]
+script = ExtResource("1_2ok2c")
+
+[node name="Timer" type="Timer" parent="." unique_id=581006281]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true

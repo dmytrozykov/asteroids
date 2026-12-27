@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://trfh3mldetwa"]
+
+[ext_resource type="Script" uid="uid://c8g4pcchckfs" path="res://scripts/controllers/ufo_spawn_controller.gd" id="1_vsue2"]
+
+[node name="UfoSpawnController" type="Node" unique_id=1535803993]
+script = ExtResource("1_vsue2")
+
+[node name="Timer" type="Timer" parent="." unique_id=758747587]
+unique_name_in_owner = true
+one_shot = true

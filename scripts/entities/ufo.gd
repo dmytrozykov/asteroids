@@ -1,4 +1,3 @@
-@tool
 class_name Ufo
 extends Area2D
 
@@ -11,7 +10,7 @@ signal destroyed(ufo: Ufo)
 @export_color_no_alpha var color := Color.WHITE
 
 @export_group("Movement")
-@export_range(50, 300, 10.0) var acceleration := 150.0
+@export_range(50, 300, 10.0) var speed := 150.0
 @export var wobble_height := 70.0
 @export var wobble_factor := 0.01
 
@@ -46,7 +45,7 @@ static func generate_points(length: float) -> PackedVector2Array:
 func spawn(at: Vector2, h_direction: float) -> void:
 	position = at
 	_start_pos_y = at.y
-	h_velocity = h_direction * acceleration
+	h_velocity = h_direction * speed
 
 func hit() -> void:
 	if is_queued_for_deletion():
@@ -66,6 +65,7 @@ func _draw() -> void:
 func _physics_process(delta: float) -> void:
 	position.x += h_velocity * delta
 	position.y = _start_pos_y + sin(position.x * wobble_factor) * wobble_height
+	_handle_bounds()
 
 # --- Private methods ---
 

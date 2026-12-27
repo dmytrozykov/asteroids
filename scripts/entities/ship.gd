@@ -18,14 +18,12 @@ signal crashed
 @export_range(80, 900, 10.0) var acceleration := 420.0
 @export_range(0.0, 4.0, 0.05) var drag := 0.5
 
-@export_group("Spawn")
-@export_range(0.1, 2.0, 0.1) var spawn_retry_time := 0.5
-
 @onready var _muzzle: Marker2D = %Muzzle
 @onready var _shoot_cooldown: Timer = %ShootCooldown
 @onready var _collision_shape: CollisionPolygon2D = %CollisionPolygon2D
 @onready var _respawn_area: Area2D = %RespawnArea
 @onready var _shield_timer: Timer = %ShieldTimer
+@onready var _respawn_timer: Timer = %RespawnTimer
 
 var velocity := Vector2.ZERO
 
@@ -70,6 +68,7 @@ func _ready() -> void:
 	_setup_collision_shape()
 	area_entered.connect(_on_area_entered)
 	_shield_timer.timeout.connect(_on_shield_timer_timeout)
+	_respawn_timer.timeout.connect(_on_respawn_timer_timeout)
 
 func _draw() -> void:
 	if _is_thrusting:
@@ -127,6 +126,7 @@ func _set_is_alive(value: bool) -> void:
 	set_physics_process(value)
 	if value:
 		_start_blinking()
+		_respawn_timer.stop()
 		_shield_timer.start()
 	else:
 		_stop_blinking()
@@ -135,7 +135,7 @@ func _set_is_alive(value: bool) -> void:
 
 func _try_set_alive() -> void:
 	if _respawn_area.has_overlapping_areas():
-		get_tree().create_timer(spawn_retry_time, false).timeout.connect(_on_respawn_timer_timeout)
+		_respawn_timer.start()
 		return
 	_set_is_alive(true)
 
