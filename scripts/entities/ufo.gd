@@ -17,11 +17,13 @@ signal bullet_fired(from: Transform2D)
 
 @export_group("Gameplay")
 @export var score := 200
+@export_range(0.0, 45.0, 1.0, "radians_as_degrees") var shooting_error_margin := deg_to_rad(10.0)
 
 @onready var _collision_polygon: CollisionPolygon2D = %CollisionPolygon2D
 @onready var _fire_timer: Timer = %FireTimer
 
 var h_velocity := 0.0
+var ship: Ship
 
 var _points: PackedVector2Array = []
 var _start_pos_y := 0.0
@@ -87,4 +89,8 @@ func _handle_bounds() -> void:
 # --- Connections ---
 
 func _on_fire_timer_timeout() -> void:
-	bullet_fired.emit(global_transform)
+	if not ship.get_is_alive():
+		return
+	var angle := global_position.angle_to_point(ship.global_position) +\
+		randf_range(-shooting_error_margin, shooting_error_margin)
+	bullet_fired.emit(global_transform.rotated(angle))

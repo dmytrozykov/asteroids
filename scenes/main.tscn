@@ -38,10 +38,11 @@ target = NodePath("../../World/EnemyBullets")
 bullet_scene = ExtResource("12_trceg")
 metadata/_custom_type_script = "uid://ysqe4qh0yvjr"
 
-[node name="UfoSpawnController" parent="Controllers" unique_id=1535803993 node_paths=PackedStringArray("target", "bullets_controller") instance=ExtResource("6_ya4ey")]
+[node name="UfoSpawnController" parent="Controllers" unique_id=1535803993 node_paths=PackedStringArray("target", "bullets_controller", "ship") instance=ExtResource("6_ya4ey")]
 unique_name_in_owner = true
 target = NodePath("../../World/UfoRoot")
 bullets_controller = NodePath("../EnemyBulletsController")
+ship = NodePath("../../World/Ship")
 ufo_scene = ExtResource("8_tipki")
 
 [node name="WaveController" parent="Controllers" unique_id=1236978465 node_paths=PackedStringArray("asteroid_controller") instance=ExtResource("7_eb6dy")]

@@ -66,6 +66,9 @@ func hit() -> void:
 	_set_is_alive(false)
 	crashed.emit()
 
+func get_is_alive() -> bool:
+	return _is_alive
+
 # --- Lifecycle ---
 
 func _ready() -> void:

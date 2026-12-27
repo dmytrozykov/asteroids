@@ -5,6 +5,7 @@ signal ufo_destroyed(score: int)
 
 @export var target: Node2D
 @export var bullets_controller: BulletsController
+@export var ship: Ship
 @export var ufo_scene: PackedScene
 @export var min_spawn_time := 8.0
 @export var max_spawn_time := 16.0
@@ -49,6 +50,7 @@ func _spawn_ufo() -> void:
 	var pos_y := randf() * (size.y - wobble_height * 2) + wobble_height
 	var dir := 1.0 if pos_x < 0 else -1.0
 	ufo.spawn(Vector2(pos_x, pos_y), dir)
+	ufo.ship = ship
 	ufo.exited.connect(_on_ufo_exited)
 	ufo.destroyed.connect(_on_ufo_destroyed)
 	ufo.bullet_fired.connect(bullets_controller.fire_bullet)
