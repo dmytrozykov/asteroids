@@ -162,6 +162,7 @@ func _crash() -> void:
 		return
 	_set_is_alive(false)
 	crashed.emit()
+	Sfx.play_explosion()
 
 # --- Connections ---
 

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bll2wh4d8y1u1"]
+
+[ext_resource type="Script" uid="uid://otdu4cqohdof" path="res://scripts/globals/sfx.gd" id="1_tg623"]
+[ext_resource type="AudioStream" uid="uid://oe2erecynnru" path="res://assets/sfx/shoot.wav" id="2_y70md"]
+[ext_resource type="AudioStream" uid="uid://cbp6p5ey377v8" path="res://assets/sfx/explosion.wav" id="3_5qshe"]
+
+[node name="Sfx" type="Node" unique_id=283525842]
+script = ExtResource("1_tg623")
+
+[node name="Shoot" type="AudioStreamPlayer" parent="." unique_id=1952091660]
+unique_name_in_owner = true
+stream = ExtResource("2_y70md")
+volume_db = -5.0
+
+[node name="Explosion" type="AudioStreamPlayer" parent="." unique_id=1231054687]
+unique_name_in_owner = true
+stream = ExtResource("3_5qshe")
+volume_db = -5.0
+max_polyphony = 4

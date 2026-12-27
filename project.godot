@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SaveManager="*uid://dirrww8xyaquj"
+Sfx="*uid://bll2wh4d8y1u1"
 
 [display]
 

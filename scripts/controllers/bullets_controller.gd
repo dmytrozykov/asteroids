@@ -11,6 +11,7 @@ func fire_bullet(from: Transform2D) -> void:
 	var bullet := bullet_scene.instantiate() as Bullet
 	bullet.launch(from)
 	target.add_child(bullet)
+	Sfx.play_shoot()
 
 func clear() -> void:
 	for child in target.get_children():

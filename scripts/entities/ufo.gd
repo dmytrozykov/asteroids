@@ -57,6 +57,7 @@ func hit() -> void:
 	_fire_timer.stop()
 	queue_free()
 	destroyed.emit(self)
+	Sfx.play_explosion()
 
 # --- Lifecycle ---
 
