@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b4735kxafr3kx"]
+
+[ext_resource type="PackedScene" uid="uid://b4l2o8afwvc3r" path="res://scenes/entities/bullet.tscn" id="1_80udl"]
+
+[node name="EnemyBullet" unique_id=1584159447 instance=ExtResource("1_80udl")]
+collision_layer = 16
+collision_mask = 1
+color = Color(1, 0, 0, 1)

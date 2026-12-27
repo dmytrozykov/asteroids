@@ -60,6 +60,12 @@ func spawn(at: Vector2) -> void:
 func remove() -> void:
 	_set_is_alive(false)
 
+func hit() -> void:
+	if not _is_alive:
+		return
+	_set_is_alive(false)
+	crashed.emit()
+
 # --- Lifecycle ---
 
 func _ready() -> void:
