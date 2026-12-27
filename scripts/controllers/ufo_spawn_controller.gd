@@ -4,6 +4,7 @@ extends Node
 signal ufo_destroyed(score: int)
 
 @export var target: Node2D
+@export var bullets_controller: BulletsController
 @export var ufo_scene: PackedScene
 @export var min_spawn_time := 8.0
 @export var max_spawn_time := 16.0
@@ -50,6 +51,7 @@ func _spawn_ufo() -> void:
 	ufo.spawn(Vector2(pos_x, pos_y), dir)
 	ufo.exited.connect(_on_ufo_exited)
 	ufo.destroyed.connect(_on_ufo_destroyed)
+	ufo.bullet_fired.connect(bullets_controller.fire_bullet)
 	target.add_child(ufo)
 	_has_ufo = true
 

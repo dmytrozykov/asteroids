@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cdtd1ncsptmwa" path="res://scripts/controllers/pause_controller.gd" id="7_o6xl0"]
 [ext_resource type="Script" uid="uid://chl4i4oigedkx" path="res://scripts/controllers/asteroid_spawn_controller.gd" id="8_choun"]
 [ext_resource type="PackedScene" uid="uid://bv5x1bh2cth4x" path="res://scenes/entities/ufo.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://b4735kxafr3kx" path="res://scenes/entities/enemy_bullet.tscn" id="12_trceg"]
 
 [node name="Main" type="Node2D" unique_id=1885300727]
 script = ExtResource("1_0wfyh")
@@ -30,9 +31,17 @@ target = NodePath("../../World/Bullets")
 bullet_scene = ExtResource("2_sugp2")
 metadata/_custom_type_script = "uid://ysqe4qh0yvjr"
 
-[node name="UfoSpawnController" parent="Controllers" unique_id=1535803993 node_paths=PackedStringArray("target") instance=ExtResource("6_ya4ey")]
+[node name="EnemyBulletsController" type="Node" parent="Controllers" unique_id=1532944740 node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+script = ExtResource("6_tipki")
+target = NodePath("../../World/EnemyBullets")
+bullet_scene = ExtResource("12_trceg")
+metadata/_custom_type_script = "uid://ysqe4qh0yvjr"
+
+[node name="UfoSpawnController" parent="Controllers" unique_id=1535803993 node_paths=PackedStringArray("target", "bullets_controller") instance=ExtResource("6_ya4ey")]
 unique_name_in_owner = true
 target = NodePath("../../World/UfoRoot")
+bullets_controller = NodePath("../EnemyBulletsController")
 ufo_scene = ExtResource("8_tipki")
 
 [node name="WaveController" parent="Controllers" unique_id=1236978465 node_paths=PackedStringArray("asteroid_controller") instance=ExtResource("7_eb6dy")]
@@ -60,6 +69,8 @@ rotation = -1.5707964
 [node name="Asteroids" type="Node2D" parent="World" unique_id=1039659960]
 
 [node name="UfoRoot" type="Node2D" parent="World" unique_id=382756279]
+
+[node name="EnemyBullets" type="Node2D" parent="World" unique_id=393749508]
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=143987167]
 

@@ -8,6 +8,7 @@ const START_LIVES := 3
 @onready var _hud: Hud = %HUD
 @onready var _pause_controller: PauseController = %PauseController
 @onready var _bullets_controller: BulletsController = %BulletsController
+@onready var _enemy_bullets_controller: BulletsController = %EnemyBulletsController
 @onready var _asteroid_spawn_controller: AsteroidSpawnController = %AsteroidSpawnController
 @onready var _ufo_spawn_controller: UfoSpawnController = %UfoSpawnController
 @onready var _wave_controller: WaveController = %WaveController
@@ -54,6 +55,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _reset() -> void:
 	_asteroid_spawn_controller.clear()
 	_bullets_controller.clear()
+	_enemy_bullets_controller.clear()
 	_ufo_spawn_controller.clear()
 	_wave_controller.reset()
 	_score = 0

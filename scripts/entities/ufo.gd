@@ -3,6 +3,7 @@ extends Area2D
 
 signal exited
 signal destroyed(ufo: Ufo)
+signal bullet_fired(from: Transform2D)
 
 @export_group("Render")
 @export_range(20.0, 50.0, 1.0) var ufo_length := 40.0
@@ -18,6 +19,7 @@ signal destroyed(ufo: Ufo)
 @export var score := 200
 
 @onready var _collision_polygon: CollisionPolygon2D = %CollisionPolygon2D
+@onready var _fire_timer: Timer = %FireTimer
 
 var h_velocity := 0.0
 
@@ -50,6 +52,7 @@ func spawn(at: Vector2, h_direction: float) -> void:
 func hit() -> void:
 	if is_queued_for_deletion():
 		return
+	_fire_timer.stop()
 	queue_free()
 	destroyed.emit(self)
 
@@ -58,6 +61,7 @@ func hit() -> void:
 func _ready() -> void:
 	_points = generate_points(ufo_length)
 	_setup_collision_polygon()
+	_fire_timer.timeout.connect(_on_fire_timer_timeout)
 
 func _draw() -> void:
 	draw_polyline(_points, color, line_width)
@@ -79,3 +83,8 @@ func _handle_bounds() -> void:
 		(position.x > right_bound and h_velocity > 0):
 		queue_free()
 		exited.emit()
+
+# --- Connections ---
+
+func _on_fire_timer_timeout() -> void:
+	bullet_fired.emit(global_transform)
