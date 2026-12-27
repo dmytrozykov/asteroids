@@ -55,16 +55,13 @@ func spawn(at: Vector2) -> void:
 	position = at
 	rotation = _start_rotation
 	velocity = Vector2.ZERO
-	_try_set_alive.call_deferred()
+	_respawn_timer.start()
 
 func remove() -> void:
 	_set_is_alive(false)
 
 func hit() -> void:
-	if not _is_alive:
-		return
-	_set_is_alive(false)
-	crashed.emit()
+	_crash()
 
 func get_is_alive() -> bool:
 	return _is_alive
@@ -141,6 +138,7 @@ func _set_is_alive(value: bool) -> void:
 		_stop_blinking()
 		_shield_timer.stop()
 		set_deferred("monitoring", false)
+		set_deferred("monitorable", false)
 
 func _try_set_alive() -> void:
 	if _respawn_area.has_overlapping_areas():
@@ -159,13 +157,16 @@ func _start_blinking() -> void:
 	_blink.tween_property(self, "modulate:a", 0.0, blink_duration)
 	_blink.tween_property(self, "modulate:a", 1.0, blink_duration)
 
-# --- Connections ---
-
-func _on_area_entered(_area: Area2D) -> void:
+func _crash() -> void:
 	if not _is_alive:
 		return
 	_set_is_alive(false)
 	crashed.emit()
+
+# --- Connections ---
+
+func _on_area_entered(_area: Area2D) -> void:
+	_crash()
 
 func _on_respawn_timer_timeout() -> void:
 	_try_set_alive()
@@ -173,3 +174,4 @@ func _on_respawn_timer_timeout() -> void:
 func _on_shield_timer_timeout() -> void:
 	_stop_blinking()
 	set_deferred("monitoring", true)
+	set_deferred("monitorable", true)

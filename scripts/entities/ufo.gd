@@ -93,4 +93,4 @@ func _on_fire_timer_timeout() -> void:
 		return
 	var angle := global_position.angle_to_point(ship.global_position) +\
 		randf_range(-shooting_error_margin, shooting_error_margin)
-	bullet_fired.emit(global_transform.rotated(angle))
+	bullet_fired.emit(global_transform.rotated_local(angle))

@@ -5,4 +5,5 @@
 [node name="EnemyBullet" unique_id=1584159447 instance=ExtResource("1_80udl")]
 collision_layer = 16
 collision_mask = 1
+speed = 640
 color = Color(1, 0, 0, 1)
