@@ -12,7 +12,9 @@
 [ext_resource type="Script" uid="uid://cdtd1ncsptmwa" path="res://scripts/controllers/pause_controller.gd" id="7_o6xl0"]
 [ext_resource type="Script" uid="uid://chl4i4oigedkx" path="res://scripts/controllers/asteroid_spawn_controller.gd" id="8_choun"]
 [ext_resource type="PackedScene" uid="uid://bv5x1bh2cth4x" path="res://scenes/entities/ufo.tscn" id="8_tipki"]
+[ext_resource type="Script" uid="uid://duyjxhi7cjxul" path="res://scripts/controllers/effects_controller.gd" id="12_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://b4735kxafr3kx" path="res://scenes/entities/enemy_bullet.tscn" id="12_trceg"]
+[ext_resource type="PackedScene" uid="uid://bngowceikfwcy" path="res://scenes/effects/explosion.tscn" id="13_jkv2x"]
 
 [node name="Main" type="Node2D" unique_id=1885300727]
 script = ExtResource("1_0wfyh")
@@ -58,6 +60,13 @@ asteroid_scene = ExtResource("4_jyhfs")
 asteroid_initial_size = ExtResource("4_tbgi4")
 metadata/_custom_type_script = "uid://chl4i4oigedkx"
 
+[node name="EffectsController" type="Node" parent="Controllers" unique_id=1295421628 node_paths=PackedStringArray("container")]
+unique_name_in_owner = true
+script = ExtResource("12_a8y0u")
+container = NodePath("../../World/Effects")
+explosion_scene = ExtResource("13_jkv2x")
+metadata/_custom_type_script = "uid://duyjxhi7cjxul"
+
 [node name="World" type="Node2D" parent="." unique_id=615215651]
 
 [node name="Ship" parent="World" unique_id=1844867176 instance=ExtResource("1_o5qli")]
@@ -72,6 +81,8 @@ rotation = -1.5707964
 [node name="UfoRoot" type="Node2D" parent="World" unique_id=382756279]
 
 [node name="EnemyBullets" type="Node2D" parent="World" unique_id=393749508]
+
+[node name="Effects" type="Node2D" parent="World" unique_id=1724978580]
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=143987167]
 

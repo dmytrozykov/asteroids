@@ -42,4 +42,4 @@ func _on_asteroid_destroyed(asteroid: Asteroid) -> void:
 		count += asteroid.size.piece_count
 		for i in asteroid.size.piece_count:
 			_spawn_asteroid.call_deferred(asteroid.size.piece, asteroid.position)
-	asteroid_destroyed.emit(count, size.score)
+	asteroid_destroyed.emit(count, asteroid)

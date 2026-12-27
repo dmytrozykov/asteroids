@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bngowceikfwcy"]
+
+[ext_resource type="Script" uid="uid://c84teskx8nc42" path="res://scripts/effects/explosion.gd" id="1_8dm26"]
+
+[node name="Explosion" type="CPUParticles2D" unique_id=1184299080]
+amount = 10
+lifetime = 0.7
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 180.0
+script = ExtResource("1_8dm26")

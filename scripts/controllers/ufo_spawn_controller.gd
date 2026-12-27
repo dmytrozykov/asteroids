@@ -1,7 +1,7 @@
 class_name UfoSpawnController
 extends Node
 
-signal ufo_destroyed(score: int)
+signal ufo_destroyed(score: int, at: Vector2)
 
 @export var target: Node2D
 @export var bullets_controller: BulletsController
@@ -72,4 +72,4 @@ func _on_ufo_destroyed(ufo: Ufo) -> void:
 		return
 		
 	_start_timer()
-	ufo_destroyed.emit(ufo.score)
+	ufo_destroyed.emit(ufo.score, ufo.position)

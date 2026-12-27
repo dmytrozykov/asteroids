@@ -12,6 +12,7 @@ const START_LIVES := 3
 @onready var _asteroid_spawn_controller: AsteroidSpawnController = %AsteroidSpawnController
 @onready var _ufo_spawn_controller: UfoSpawnController = %UfoSpawnController
 @onready var _wave_controller: WaveController = %WaveController
+@onready var _effects_controller: EffectsController = %EffectsController
 
 var _score := 0:
 	set(value):
@@ -58,6 +59,7 @@ func _reset() -> void:
 	_enemy_bullets_controller.clear()
 	_ufo_spawn_controller.clear()
 	_wave_controller.reset()
+	_effects_controller.clear()
 	_score = 0
 	_lives = START_LIVES
 
@@ -99,15 +101,18 @@ func _on_game_over() -> void:
 
 # --- Connections ---
 
-func _on_asteroid_destroyed(count: int, score: int) -> void:
+func _on_asteroid_destroyed(count: int, asteroid: Asteroid) -> void:
+	_effects_controller.spawn_explosion_effect(asteroid.position, 
+		int(asteroid.size.radius))
 	if _state != GameState.PLAYING:
 		return
 	
-	_score += score
+	_score += asteroid.size.score
 	if count == 0:
 		_wave_controller.next_wave()
 
 func _on_ship_crashed() -> void:
+	_effects_controller.spawn_explosion_effect(_ship.position)
 	_lives -= 1
 	if _lives <= 0:
 		_change_state.call_deferred(GameState.GAME_OVER)
@@ -120,5 +125,6 @@ func _on_pause_changed(paused: bool) -> void:
 	else:
 		_hud.clear_message()
 
-func _on_ufo_destoyed(score: int) -> void:
+func _on_ufo_destoyed(score: int, at: Vector2) -> void:
+	_effects_controller.spawn_explosion_effect(at)
 	_score += score
